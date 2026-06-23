@@ -1,0 +1,60 @@
+@import './variables.css';
+
+/* ============================================================
+ * 舞宇框架 — 暗黑主题
+ *
+ * 触发方式：<html data-theme="dark">（由 useThemeTransition.ts 设置）
+ *
+ * 覆写 variables.css 中的中性色与语义变量。
+ * 主色色阶、间距、圆角等由 configStore.injectColors() 动态注入，此处不重复定义。
+ * ============================================================ */
+
+[data-theme='dark'] {
+  /* ===== 中性色 ===== */
+  --color-bg-base: #0f172a;
+  --color-bg-elevated: #1e293b;
+  --color-bg-subtle: #1e293b;
+  --color-bg-muted: #334155;
+  --color-border-light: #334155;
+  --color-border: #475569;
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-text-tertiary: #64748b;
+  --color-text-inverse: #0f172a;
+
+  /* ===== 阴影（暗色加深） ===== */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+
+  /* ===== 表单专用暗色变量 ===== */
+  --input-bg: #1e293b;
+  --input-border: 1px solid #475569;
+  --input-border-bottom: 1px solid #475569;
+  --input-radius: var(--radius-md);
+
+  /* ===== 表单填充风格暗色 ===== */
+  --input-bg-filled: #334155;
+  --input-bg-filled-hover: #3b4f6b;
+
+  /* ===== Element Plus 暗色变量映射（覆盖官方默认值） ===== */
+  --el-bg-color: #0f172a;
+  --el-bg-color-overlay: #1e293b;
+  --el-bg-color-page: #0f172a;
+  --el-border-color: #475569;
+  --el-border-color-light: #334155;
+  --el-border-color-lighter: #334155;
+  --el-border-color-extra-light: #1e293b;
+  --el-text-color-primary: #f1f5f9;
+  --el-text-color-regular: #cbd5e1;
+  --el-text-color-secondary: #94a3b8;
+  --el-text-color-placeholder: #64748b;
+  --el-text-color-disabled: #475569;
+  --el-fill-color: #1e293b;
+  --el-fill-color-light: #334155;
+  --el-fill-color-lighter: #1e293b;
+  --el-fill-color-blank: #0f172a;
+  --el-mask-color: rgba(0, 0, 0, 0.7);
+  --el-mask-color-extra-light: rgba(0, 0, 0, 0.5);
+}

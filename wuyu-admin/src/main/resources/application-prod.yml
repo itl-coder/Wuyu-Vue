@@ -1,0 +1,35 @@
+# ============================================================
+# 生产环境配置（部署时使用）
+# ============================================================
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/wuyu?useUnicode=true&characterEncoding=UTF-8&useSSL=true&serverTimezone=Asia/Shanghai
+    username: ${DB_USERNAME:wuyu}
+    password: ${DB_PASSWORD:wuyu123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 10
+      maximum-pool-size: 50
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 10s
+
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+mybatis-plus:
+  configuration:
+    # 生产环境关闭SQL日志
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+logging:
+  level:
+    com.wuyu: info
+    org.springframework.security: warn

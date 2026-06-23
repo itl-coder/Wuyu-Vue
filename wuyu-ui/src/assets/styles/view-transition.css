@@ -1,0 +1,41 @@
+/**
+ * View Transition API 基础样式
+ * 参考: Chrome DevRel / Element Plus 官网
+ *
+ * 工作原理:
+ * - ::view-transition-old(root)  → 旧快照 (深色或浅色)
+ * - ::view-transition-new(root)  → 新快照 (目标主题)
+ * - new 从 circle(0px) 扩散到 circle(maxRadius) 覆盖整个页面
+ * - old 保持不动，被 new 自然覆盖
+ */
+
+/* 重置默认的 cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* 旧快照在下层，保持静止 */
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+/* 新快照在上层，从点击处圆形展开 */
+::view-transition-new(root) {
+  z-index: 2;
+  /* clip-path 和 animation 由 JS 动态注入 */
+}
+
+/* ── 降级过渡 (不支持 View Transition API 时使用) ── */
+html.theme-transiting *,
+html.theme-transiting *::before,
+html.theme-transiting *::after {
+  transition:
+    background-color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color     0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    color            0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow       0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    fill             0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    stroke           0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}

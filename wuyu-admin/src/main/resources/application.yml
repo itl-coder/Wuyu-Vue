@@ -1,0 +1,57 @@
+# ============================================================
+# 舞宇 (Wuyu) Framework — 主配置文件
+# ============================================================
+spring:
+  profiles:
+    active: dev  # 默认使用开发环境
+
+  # Jackson JSON配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+  # 文件上传限制
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+# MyBatis-Plus配置
+mybatis-plus:
+  # XML Mapper文件路径
+  mapper-locations: classpath*:mapper/**/*.xml
+  # 实体类包路径（用于类型别名）
+  type-aliases-package: com.wuyu.system.entity
+  # 全局配置
+  global-config:
+    db-config:
+      # 主键自增策略
+      id-type: auto
+      # 逻辑删除字段名
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    # SQL日志输出（开发环境开启）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 下划线转驼峰（数据库 create_time → Java createTime）
+    map-underscore-to-camel-case: true
+    # 懒加载
+    lazy-loading-enabled: true
+    # 缓存
+    cache-enabled: true
+
+# Knife4j API文档配置
+knife4j:
+  enable: true
+  setting:
+    language: zh-CN
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /

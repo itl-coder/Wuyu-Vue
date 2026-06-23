@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.wuyu</groupId>
+        <artifactId>wuyu</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>wuyu-common</artifactId>
+    <packaging>jar</packaging>
+    <name>Wuyu Common</name>
+    <description>共享层：工具类、注解、枚举、基类、统一返回体 — 零Spring依赖</description>
+
+    <dependencies>
+        <!-- ============================================
+             wuyu-common 是最底层叶子模块
+             只引入运行时必需的最小依赖，不依赖任何Spring组件
+             ============================================ -->
+
+        <!-- JWT: 生成和解析Token（common层需要JwtUtil） -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt</artifactId>
+        </dependency>
+
+        <!-- JAXB API: JDK 9+ 移除了 javax.xml.bind，JJWT 0.9.1 依赖 DatatypeConverter -->
+        <dependency>
+            <groupId>javax.xml.bind</groupId>
+            <artifactId>jaxb-api</artifactId>
+            <version>2.3.1</version>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
+            <version>2.3.1</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Jackson: JSON序列化（R.java返回体需要） -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+        </dependency>
+
+        <!-- Servlet API (jakarta): Spring Boot 3.x 使用 jakarta.servlet -->
+        <!-- scope=provided: 由Servlet容器（Spring Boot内嵌Tomcat）提供 -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Spring Security: LoginUser需要实现UserDetails接口 -->
+        <!-- scope=provided: 由wuyu-framework引入，不在此处强制传递 -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-core</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Fastjson2: JWT payload序列化更快 -->
+        <dependency>
+            <groupId>com.alibaba.fastjson2</groupId>
+            <artifactId>fastjson2</artifactId>
+        </dependency>
+
+        <!-- MyBatis-Plus: BaseEntity需要 @TableField, @TableLogic 注解 -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+
+        <!-- Hutool: 字符串/日期/集合工具 -->
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-all</artifactId>
+        </dependency>
+    </dependencies>
+</project>

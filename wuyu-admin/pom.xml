@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.wuyu</groupId>
+        <artifactId>wuyu</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>wuyu-admin</artifactId>
+    <packaging>jar</packaging>
+    <name>Wuyu Admin</name>
+    <description>应用启动层：SpringBoot入口、YAML配置、CORS全局配置</description>
+
+    <dependencies>
+        <!-- 依赖 wuyu-system（引入全部业务能力） -->
+        <dependency>
+            <groupId>com.wuyu</groupId>
+            <artifactId>wuyu-system</artifactId>
+        </dependency>
+
+        <!-- 显式依赖 wuyu-framework（SecurityConfig等需要在启动时扫描） -->
+        <dependency>
+            <groupId>com.wuyu</groupId>
+            <artifactId>wuyu-framework</artifactId>
+        </dependency>
+
+        <!-- Spring Boot Test -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Spring Boot Maven Plugin：可执行jar -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wuyu.system.mapper.SysDictMapper">
+
+    <resultMap id="BaseResultMap" type="com.wuyu.system.entity.SysDict">
+        <id     column="id"          property="id" />
+        <result column="parent_id"   property="parentId" />
+        <result column="dict_name"   property="dictName" />
+        <result column="dict_type"   property="dictType" />
+        <result column="dict_value"  property="dictValue" />
+        <result column="dict_sort"   property="dictSort" />
+        <result column="css_class"   property="cssClass" />
+        <result column="status"      property="status" />
+        <result column="remark"      property="remark" />
+        <result column="create_by"   property="createBy" />
+        <result column="create_time" property="createTime" />
+        <result column="update_by"   property="updateBy" />
+        <result column="update_time" property="updateTime" />
+        <result column="is_deleted"  property="isDeleted" />
+    </resultMap>
+
+    <!-- 根据字典类型查询所有字典数据（parent_id > 0 的是数据） -->
+    <select id="selectDictByType" resultMap="BaseResultMap">
+        SELECT d.*
+        FROM sys_dict d
+        INNER JOIN sys_dict t ON d.parent_id = t.id
+        WHERE t.dict_type = #{dictType}
+          AND d.status = 1
+          AND d.is_deleted = 0
+        ORDER BY d.dict_sort ASC
+    </select>
+
+    <!-- 查询所有字典类型（parent_id = 0） -->
+    <select id="selectAllDictTypes" resultMap="BaseResultMap">
+        SELECT * FROM sys_dict
+        WHERE parent_id = 0
+          AND status = 1
+          AND is_deleted = 0
+        ORDER BY dict_sort ASC
+    </select>
+
+</mapper>

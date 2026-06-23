@@ -1,0 +1,571 @@
+/**
+ * 舞宇框架 — Element Plus 全局覆盖
+ *
+ * 将项目 CSS 变量（--color-* / --input-* / --radius-* / --shadow-*）连接到
+ * Element Plus 组件的实际 DOM 选择器，确保亮色/暗色模式一致生效。
+ *
+ * 消费 useDesignTheme.ts 中注入的 --input-border / --input-bg / --input-radius 变量。
+ */
+
+/* ============================================================
+ * 输入框 Input — .el-input__wrapper
+ * ============================================================ */
+.el-input__wrapper {
+  background: var(--input-bg, transparent);
+  border: var(--input-border, 1px solid var(--color-border-light));
+  border-radius: var(--input-radius, var(--radius-md));
+  box-shadow: none !important;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.el-input__wrapper:hover {
+  border-color: var(--color-border);
+}
+
+.el-input__wrapper.is-focus {
+  border-color: var(--color-primary-500, var(--color-info));
+  box-shadow: 0 0 0 1px var(--color-primary-500, var(--color-info)) !important;
+}
+
+.el-input.is-disabled .el-input__wrapper {
+  background: var(--color-bg-muted);
+  border-color: var(--color-border-light);
+  opacity: 0.6;
+}
+
+/* underline 风格底部线 */
+.el-input.is-underlined .el-input__wrapper {
+  border: none;
+  border-bottom: var(--input-border-bottom, 1px solid var(--color-border-light));
+  border-radius: 0;
+  background: transparent !important;
+}
+
+/* ============================================================
+ * 文本域 Textarea
+ * ============================================================ */
+.el-textarea__inner {
+  background: var(--input-bg, var(--color-bg-base));
+  border: var(--input-border, 1px solid var(--color-border-light));
+  border-radius: var(--input-radius, var(--radius-md));
+  color: var(--color-text-primary);
+  box-shadow: none !important;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.el-textarea__inner:hover {
+  border-color: var(--color-border);
+}
+
+.el-textarea__inner:focus {
+  border-color: var(--color-primary-500, var(--color-info));
+  box-shadow: 0 0 0 1px var(--color-primary-500, var(--color-info)) !important;
+}
+
+.el-textarea.is-disabled .el-textarea__inner {
+  background: var(--color-bg-muted);
+  border-color: var(--color-border-light);
+  opacity: 0.6;
+}
+
+/* ============================================================
+ * 选择器 Select — .el-select__wrapper
+ * ============================================================ */
+.el-select__wrapper {
+  background: var(--input-bg, var(--color-bg-base));
+  border: var(--input-border, 1px solid var(--color-border-light));
+  border-radius: var(--input-radius, var(--radius-md));
+  box-shadow: none !important;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.el-select__wrapper:hover {
+  border-color: var(--color-border);
+}
+
+.el-select__wrapper.is-focused {
+  border-color: var(--color-primary-500, var(--color-info));
+  box-shadow: 0 0 0 1px var(--color-primary-500, var(--color-info)) !important;
+}
+
+.el-select.is-disabled .el-select__wrapper {
+  background: var(--color-bg-muted);
+  border-color: var(--color-border-light);
+  opacity: 0.6;
+}
+
+.el-select-dropdown {
+  background: var(--color-bg-elevated) !important;
+  border: 1px solid var(--color-border-light) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.el-select-dropdown__item {
+  color: var(--color-text-primary);
+}
+
+.el-select-dropdown__item.hover,
+.el-select-dropdown__item:hover {
+  background: var(--color-bg-muted) !important;
+}
+
+.el-select-dropdown__item.selected {
+  color: var(--color-primary-500, var(--color-info));
+  font-weight: 600;
+}
+
+/* ============================================================
+ * 数字输入 InputNumber
+ * ============================================================ */
+.el-input-number .el-input__wrapper {
+  background: var(--input-bg, var(--color-bg-base));
+  border: var(--input-border, 1px solid var(--color-border-light));
+}
+
+/* ============================================================
+ * 日期选择 DatePicker / TimePicker
+ * ============================================================ */
+.el-date-editor .el-input__wrapper,
+.el-date-editor {
+  background: var(--input-bg, var(--color-bg-base));
+  border: var(--input-border, 1px solid var(--color-border-light));
+  border-radius: var(--input-radius, var(--radius-md));
+  box-shadow: none !important;
+}
+
+.el-picker__popper {
+  background: var(--color-bg-elevated) !important;
+  border: 1px solid var(--color-border-light) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.el-date-table td.available:hover {
+  color: var(--color-primary-500, var(--color-info));
+}
+
+.el-date-table td.current:not(.disabled) .el-date-table-cell__text {
+  background: var(--color-primary-500, var(--color-info));
+}
+
+/* ============================================================
+ * 级联选择 Cascader
+ * ============================================================ */
+.el-cascader .el-input__wrapper {
+  background: var(--input-bg, var(--color-bg-base));
+  border: var(--input-border, 1px solid var(--color-border-light));
+}
+
+.el-cascader__dropdown {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ============================================================
+ * 对话框 Dialog
+ * ============================================================ */
+.el-dialog {
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.el-dialog__header {
+  border-bottom: 1px solid var(--color-border-light);
+  padding: var(--space-5) var(--space-6);
+}
+
+.el-dialog__title {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.el-dialog__body {
+  color: var(--color-text-primary);
+  padding: var(--space-6);
+}
+
+.el-dialog__footer {
+  border-top: 1px solid var(--color-border-light);
+  padding: var(--space-4) var(--space-6);
+}
+
+/* ============================================================
+ * 表格 Table
+ * ============================================================ */
+.el-table {
+  --el-table-bg-color: var(--color-bg-base);
+  --el-table-tr-bg-color: var(--color-bg-base);
+  --el-table-header-bg-color: var(--color-bg-muted);
+  --el-table-border-color: var(--color-border-light);
+  --el-table-text-color: var(--color-text-primary);
+  --el-table-row-hover-bg-color: var(--color-bg-subtle);
+  --el-table-current-row-bg-color: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+}
+
+.el-table th.el-table__cell {
+  background: var(--color-bg-muted);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.el-table td.el-table__cell {
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.el-table--border {
+  border: 1px solid var(--color-border-light);
+}
+
+.el-table--border .el-table__cell {
+  border-right: 1px solid var(--color-border-light);
+}
+
+/* ============================================================
+ * 分页 Pagination
+ * ============================================================ */
+.el-pagination {
+  color: var(--color-text-secondary);
+}
+
+.el-pagination .el-pager li {
+  color: var(--color-text-primary);
+  background: var(--color-bg-base);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+}
+
+.el-pagination .el-pager li.is-active {
+  background: var(--color-primary-500, var(--color-info));
+  border-color: var(--color-primary-500, var(--color-info));
+  color: #ffffff;
+}
+
+.el-pagination .el-pager li:hover:not(.is-active) {
+  border-color: var(--color-primary-500, var(--color-info));
+  color: var(--color-primary-500, var(--color-info));
+}
+
+.el-pagination button {
+  color: var(--color-text-primary);
+  background: var(--color-bg-base);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+}
+
+.el-pagination button:hover {
+  color: var(--color-primary-500, var(--color-info));
+  border-color: var(--color-primary-500, var(--color-info));
+}
+
+.el-pagination button:disabled {
+  color: var(--color-text-tertiary);
+  background: var(--color-bg-muted);
+}
+
+/* ============================================================
+ * 标签页 Tabs
+ * ============================================================ */
+.el-tabs__header {
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.el-tabs__item {
+  color: var(--color-text-secondary);
+}
+
+.el-tabs__item.is-active {
+  color: var(--color-primary-500, var(--color-info));
+}
+
+.el-tabs__item:hover {
+  color: var(--color-primary-500, var(--color-info));
+}
+
+.el-tabs__active-bar {
+  background: var(--color-primary-500, var(--color-info));
+}
+
+/* ============================================================
+ * 下拉菜单 Dropdown
+ * ============================================================ */
+.el-dropdown__popper {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-lg);
+}
+
+.el-dropdown-menu__item {
+  color: var(--color-text-primary);
+}
+
+.el-dropdown-menu__item:hover {
+  background: var(--color-bg-muted) !important;
+  color: var(--color-primary-500, var(--color-info));
+}
+
+/* ============================================================
+ * 消息提示 Message / Notification
+ * ============================================================ */
+.el-message {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-md);
+}
+
+/* ============================================================
+ * 消息弹窗 MessageBox
+ * ============================================================ */
+.el-message-box {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-xl);
+}
+
+.el-message-box__title {
+  color: var(--color-text-primary);
+}
+
+.el-message-box__message {
+  color: var(--color-text-secondary);
+}
+
+.el-message-box__headerbtn .el-message-box__close {
+  color: var(--color-text-tertiary);
+}
+
+/* ============================================================
+ * 抽屉 Drawer
+ * ============================================================ */
+.el-drawer {
+  background: var(--color-bg-elevated);
+}
+
+.el-drawer__header {
+  border-bottom: 1px solid var(--color-border-light);
+  color: var(--color-text-primary);
+}
+
+/* ============================================================
+ * 卡片 Card
+ * ============================================================ */
+.el-card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  color: var(--color-text-primary);
+}
+
+.el-card__header {
+  border-bottom: 1px solid var(--color-border-light);
+  color: var(--color-text-primary);
+}
+
+/* ============================================================
+ * 弹出框 Popover / Tooltip
+ * ============================================================ */
+.el-popover {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-primary);
+}
+
+/* ============================================================
+ * 复选框 Checkbox / 单选框 Radio / 开关 Switch
+ * ============================================================ */
+.el-checkbox__label {
+  color: var(--color-text-primary);
+}
+
+.el-radio__label {
+  color: var(--color-text-primary);
+}
+
+.el-switch__label {
+  color: var(--color-text-secondary);
+}
+
+/* ============================================================
+ * 标签 Tag
+ * ============================================================ */
+.el-tag {
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================================
+ * 表单标签 Form Label
+ * ============================================================ */
+.el-form-item__label {
+  color: var(--color-text-primary);
+}
+
+/* ============================================================
+ * 按钮微调 Button
+ * ============================================================ */
+.el-button.is-plain {
+  background: transparent;
+}
+
+/* ============================================================
+ * 菜单 Menu（侧边栏）
+ * ============================================================ */
+.el-menu {
+  border-right-color: var(--color-border-light);
+}
+
+/* ============================================================
+ * 分割线 Divider
+ * ============================================================ */
+.el-divider {
+  border-top-color: var(--color-border-light);
+}
+
+/* ============================================================
+ * 面包屑 Breadcrumb
+ * ============================================================ */
+.el-breadcrumb__item .el-breadcrumb__inner {
+  color: var(--color-text-tertiary);
+}
+
+.el-breadcrumb__item:last-child .el-breadcrumb__inner {
+  color: var(--color-text-primary);
+}
+
+/* ============================================================
+ * 树形控件 Tree
+ * ============================================================ */
+.el-tree {
+  background: transparent;
+  color: var(--color-text-primary);
+}
+
+.el-tree-node__content:hover {
+  background: var(--color-bg-muted);
+}
+
+/* ============================================================
+ * 上传 Upload
+ * ============================================================ */
+.el-upload-dragger {
+  background: var(--color-bg-subtle);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.el-upload-dragger:hover {
+  border-color: var(--color-primary-500, var(--color-info));
+}
+
+/* ============================================================
+ * 空状态 / 加载中
+ * ============================================================ */
+.el-empty__description p {
+  color: var(--color-text-tertiary);
+}
+
+/* ============================================================
+ * 步骤条 Steps
+ * ============================================================ */
+.el-step__title {
+  color: var(--color-text-secondary);
+}
+
+.el-step__description {
+  color: var(--color-text-tertiary);
+}
+
+/* ============================================================
+ * 暗色模式全局覆盖
+ * ============================================================ */
+[data-theme='dark'] {
+
+  /* ---- 输入框 ---- */
+  .el-input__wrapper {
+    color: var(--color-text-primary);
+  }
+
+  .el-input__inner {
+    color: var(--color-text-primary);
+  }
+
+  .el-input__inner::placeholder {
+    color: var(--color-text-tertiary);
+  }
+
+  /* ---- 文本域 ---- */
+  .el-textarea__inner {
+    color: var(--color-text-primary);
+  }
+
+  .el-textarea__inner::placeholder {
+    color: var(--color-text-tertiary);
+  }
+
+  /* ---- 选择器 ---- */
+  .el-select-dropdown__item {
+    color: var(--color-text-primary);
+  }
+
+  .el-select .el-input.is-focus .el-input__wrapper {
+    border-color: var(--color-primary-300);
+  }
+
+  .el-select-dropdown__item.selected {
+    color: var(--color-primary-300);
+  }
+
+  /* ---- 表格 ---- */
+  .el-table {
+    --el-table-bg-color: var(--color-bg-base);
+    --el-table-tr-bg-color: var(--color-bg-base);
+    --el-table-header-bg-color: var(--color-bg-muted);
+    --el-table-border-color: var(--color-border-light);
+    --el-table-text-color: var(--color-text-primary);
+    --el-table-row-hover-bg-color: var(--color-bg-subtle);
+    --el-table-current-row-bg-color: var(--color-bg-subtle);
+  }
+
+  /* ---- 对话框 ---- */
+  .el-dialog {
+    background: var(--color-bg-elevated);
+  }
+
+  /* ---- 标签页 ---- */
+  .el-tabs__item {
+    color: var(--color-text-secondary);
+  }
+
+  .el-tabs__item.is-active {
+    color: var(--color-primary-300);
+  }
+
+  /* ---- 表单标签 ---- */
+  .el-form-item__label {
+    color: var(--color-text-secondary);
+  }
+
+  /* ---- 分页 ---- */
+  .el-pagination .el-pager li {
+    background: var(--color-bg-base);
+    color: var(--color-text-primary);
+    border-color: var(--color-border-light);
+  }
+
+  .el-pagination button {
+    background: var(--color-bg-base);
+    color: var(--color-text-primary);
+    border-color: var(--color-border-light);
+  }
+
+  .el-pagination button:disabled {
+    background: var(--color-bg-muted);
+    color: var(--color-text-tertiary);
+  }
+}
